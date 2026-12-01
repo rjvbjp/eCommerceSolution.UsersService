@@ -1,4 +1,15 @@
 ## Users Microservice
+	The Users Microservice is part of the eCommerce platform and is responsible for user-related operations.
+	It is built using ASP.NET Core and follows a layered architecture to separate API handling, business logic, and data access.
+
+## Technology Stack
+
+	1.ASP.NET Core Web API
+	2.PostgreSQL
+	3.Dapper
+    4.AutoMapper
+	5.FluentValidation
+	6.Swagger / OpenAPI
 
 <img src="./docs/images/UserService.png" alt="Clean Architecture" width="500" />
 
@@ -26,10 +37,8 @@
 
 ## Auto Mapper
 
-	AutoMapper is a popular open-source library that simplifies the process of mapping data 
-	between objects of different types.Instead of writing repetitive code to manually copy values 
-	from one object to another,AutoMapper allows you to define mapping configurations in a clear 
-	and concise way, reducing the amount of code you need to write and maintain.
+	AutoMapper is used to map between API DTOs and application/domain models, reducing repetitive property-mapping code. 
+	Mapping profiles define the mapping rules used by the Users Service.
 
 ### NuGet Packages of AutoMapper
 
@@ -45,13 +54,10 @@
 
 ## PostgreSQL
 
-	PostgreSQL (or Postgres) is an open-source, cross-platform relational DBMS, designed to handle high range of workloads.
+	PostgreSQL is an open-source relational database that also supports semi-structured data through JSON and JSONB.
 
-	1. Cost affective (no licensing cost)
-
+	1. Cost-effective (no licensing cost)
 	2. Cross-platform (supports Linux hosting also)
-
-	3. Built-in support for JSON & NoSQL
 
 ### PostgreSQL NuGet Packages
 
@@ -69,12 +75,12 @@
 
 ### Dapper
 
-	Dapper is an open-source, light-weight, high-performance ORM (Object-Relational Mapping) library for .NET.
-
-	1. Faster than EF Core in most of the scenarios.
-	2. Provides SQL Injection attacks by default.
-	3. Provides grip on raw SQL queries.
-	4. Allows you to map query results to strongly-typed objects.
+	Dapper is a lightweight micro-ORM that provides direct control over SQL queries and can reduce ORM overhead in certain workloads. 
+	Performance depends on the query, data access pattern, and application requirements.
+	
+	1. Dapper supports parameterized SQL queries, which help prevent SQL injection when used correctly.
+	2. Provides grip on raw SQL queries.
+	3. Allows you to map query results to strongly-typed objects.
 
 ### NuGet Packages of Dapper
 
